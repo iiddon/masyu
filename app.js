@@ -1,6 +1,6 @@
 'use strict';
 /* ============ Masyu · iiddon ============ */
-const VERSION = 1, VERSION_DATE = '9 Des 2026';
+const VERSION = 2, VERSION_DATE = '10 Des 2026';
 const $ = (id) => document.getElementById(id);
 const TIERS = [
   { id: 'mudah', name: 'Mudah' }, { id: 'sedang', name: 'Sedang' },
@@ -284,6 +284,7 @@ function handleBack() {
   if (!$('dialog').hidden) { const c = dlgCancel; closeDialog(); c && c(); return; }
   if (screen === 'game' && !$('hintCard').hidden) return closeHint();
   if (screen === 'home') {
+    if (IN_ARENA) { try { parent.postMessage({ type: 'arena-exit' }, '*'); } catch (e) {} return; }
     return dialog('Keluar dari Masyu?', 'Progres kamu sudah tersimpan.', [{ label: 'Batal', cancel: true }, { label: 'Keluar', kind: 'pri', act: exitApp }]);
   }
   if (screen === 'game') {
@@ -296,9 +297,12 @@ function handleBack() {
 /* back button guard (CloseWatcher + history fallback) */
 const LOAD_ID = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const HAS_CW = 'CloseWatcher' in window;
+// Dibuka di dalam Arena Logika: tombol kembali diatur oleh Arena
+const IN_ARENA = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+if (IN_ARENA) addEventListener('message', (e) => { if (e.source === parent && e.data && e.data.type === 'arena-back') handleBack(); });
 let cw = null, armed = false, exiting = false;
 function arm() {
-  if (exiting) return;
+  if (exiting || IN_ARENA) return;
   if (HAS_CW) {
     if (!cw) { try { cw = new CloseWatcher(); cw.onclose = () => { cw = null; if (!exiting) handleBack(); }; } catch (e) {} }
     return;
