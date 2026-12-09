@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Masyu</title>
+<meta name="description" content="Puzzle Masyu: gambar satu loop yang melewati semua lingkaran.">
+<meta name="theme-color" content="#3B4BA8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Masyu">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<svg id="orn" aria-hidden="true"></svg>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen" aria-label="Beranda">
+    <div class="wrap">
+      <header class="home-head">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><rect width="44" height="44" rx="12" fill="var(--p)"/><path d="M12 12H32V32H12Z" fill="none" stroke="var(--onp)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="5" fill="#1E2240" stroke="#fff" stroke-width="2"/><circle cx="22" cy="32" r="5" fill="#fff" stroke="#1E2240" stroke-width="2"/></svg>
+        <div style="flex:1;min-width:0">
+          <h1>Masyu</h1>
+          <p>Satu loop, semua lingkaran.</p>
+        </div>
+        <button class="ibtn press" id="btnSettings" aria-label="Pengaturan" data-icon="gear"></button>
+      </header>
+      <div class="home-grid">
+        <div class="home-col">
+          <div class="daily" id="dailyCard">
+            <div class="top"><span class="lbl">Tantangan Harian</span><span class="pill" id="streakPill"></span></div>
+            <div><div class="date" id="dailyDate"></div><div class="meta" id="dailyMeta"></div></div>
+            <button class="go press" id="dailyBtn"></button>
+          </div>
+          <button class="card cont press" id="contCard" hidden>
+            <div class="mini" id="contMini"></div>
+            <div class="info">
+              <div class="cap">Lanjutkan</div>
+              <div class="ttl" id="contTitle"></div>
+              <div class="bar"><i id="contBar"></i></div>
+            </div>
+          </button>
+        </div>
+        <div class="home-col right">
+          <h2>Pilih tingkat</h2>
+          <div class="tiers" id="tierGrid"></div>
+          <nav class="nav4" aria-label="Menu">
+            <button class="press" data-go="stats"><span data-icon="stats"></span>Statistik</button>
+            <button class="press" data-go="themes"><span data-icon="palette"></span>Tema</button>
+            <button class="press" data-go="howto"><span data-icon="help"></span>Cara Main</button>
+            <button class="press" data-go="badges"><span data-icon="star"></span>Lencana</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels" class="screen" aria-label="Pilih puzzle">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2>Pilih puzzle</h2></div>
+      <div class="seg" id="lvTiers" role="group" aria-label="Tingkat"></div>
+      <div class="lvinfo"><div class="txt" id="lvInfo"></div><button class="btn sec press" id="lvRandom"><span data-icon="shuffle"></span>Acak</button></div>
+      <div class="sbody"><div class="lvgrid" id="lvGrid"></div></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen" aria-label="Bermain">
+    <div class="game">
+      <div class="ghead">
+        <button class="ibtn press" id="gBack" aria-label="Kembali" data-icon="back"></button>
+        <div class="t"><b id="gTitle"></b><span id="gSub"></span></div>
+        <div class="timer" id="gTimer">00:00</div>
+        <button class="ibtn press" id="gRestart" aria-label="Ulang dari awal" data-icon="restart"></button>
+      </div>
+      <div class="barea" id="bArea"><div class="bcard" id="bCard"><svg id="board" role="img" aria-label="Papan Masyu"></svg></div></div>
+      <div class="gpanel">
+        <div class="modes" role="group" aria-label="Mode gambar">
+          <button class="press" id="mLine" aria-pressed="true"><span data-icon="line"></span>Garis</button>
+          <button class="press" id="mCross" aria-pressed="false"><span data-icon="cross"></span>Tanda ×</button>
+        </div>
+        <div class="tools">
+          <button class="press" id="tUndo"><span data-icon="undo"></span>Urungkan</button>
+          <button class="press" id="tRedo"><span data-icon="redo"></span>Ulangi</button>
+          <button class="press" id="tHint"><span data-icon="bulb"></span>Petunjuk<span class="badge-n" id="hintN">3</span></button>
+          <button class="press chk" id="tCheck"><span data-icon="check"></span>Cek</button>
+        </div>
+        <div class="hint" id="hintCard" hidden role="status">
+          <div class="row"><span data-icon="bulb"></span><p id="hintText"></p></div>
+          <div class="acts"><button class="btn sec press" id="hintClose">Tutup</button><button class="btn pri press" id="hintApply">Pasang</button></div>
+        </div>
+        <div class="card rules-mini">
+          <div class="cap">Aturan singkat</div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" class="cb" style="stroke-width:1.5"/></svg><span>Belok di sini, lalu lurus 2 kotak ke kedua arah</span></div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" class="cw" style="stroke-width:2.5"/></svg><span>Lurus di sini, lalu belok di salah satu kotak sebelahnya</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section id="win" class="screen" aria-label="Loop selesai">
+    <div class="wrap">
+      <div><div class="cap" id="wCap"></div><h1 id="wTitle">Loop sempurna!</h1></div>
+      <div class="card wboard" id="wBoard"></div>
+      <div class="wstats" id="wStats"></div>
+      <div id="wBadges" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="wacts"><button class="btn pri press" id="wNext"></button><button class="btn sec press" id="wHome">Kembali ke Beranda</button></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="screen" aria-label="Statistik">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2>Statistik</h2></div>
+      <div class="sbody" id="statsBody"></div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section id="themes" class="screen" aria-label="Tema">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2>Tema warna</h2></div>
+      <div class="sbody"><div class="thgrid" id="thGrid"></div></div>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section id="badges" class="screen" aria-label="Lencana">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2 id="bdTitle">Lencana</h2></div>
+      <div class="sbody"><div class="bgrid" id="bdGrid"></div></div>
+    </div>
+  </section>
+
+  <!-- HOWTO -->
+  <section id="howto" class="screen" aria-label="Cara main">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2>Cara main</h2></div>
+      <div class="sbody" id="howBody"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="screen" aria-label="Pengaturan">
+    <div class="wrap">
+      <div class="shead"><button class="ibtn press" data-back aria-label="Kembali" data-icon="back"></button><h2>Pengaturan</h2></div>
+      <div class="sbody">
+        <div class="card">
+          <label class="setrow"><div class="l"><b>Getar halus</b><span>Getaran kecil saat menggambar garis</span></div><span class="sw"><input type="checkbox" id="setHaptic"><i></i></span></label>
+          <label class="setrow"><div class="l"><b>Tampilkan waktu</b><span>Jam di pojok layar saat bermain</span></div><span class="sw"><input type="checkbox" id="setTimer"><i></i></span></label>
+          <label class="setrow"><div class="l"><b>Sorot lingkaran terpenuhi</b><span>Cahaya lembut di lingkaran yang sudah benar</span></div><span class="sw"><input type="checkbox" id="setGlow"><i></i></span></label>
+        </div>
+        <div class="card sec">
+          <h3>Data</h3>
+          <p>Progres tersimpan otomatis di perangkat ini.</p>
+          <button class="btn sec press" id="btnReset" style="color:var(--bad)">Hapus semua progres</button>
+        </div>
+        <div class="ver" id="verText"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="dlg"><h3 id="dlgT"></h3><p id="dlgB"></p><div class="acts" id="dlgA"></div></div>
+</div>
+<div class="ov" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Detail lencana">
+  <div class="lb" id="lbCard">
+    <div class="slide" id="lbSlide"><div class="ico" id="lbIco"></div><div class="ttl" id="lbT"></div><div class="ds" id="lbD"></div></div>
+    <div class="nav">
+      <button class="ibtn press" id="lbPrev" aria-label="Sebelumnya" data-icon="back"></button>
+      <span class="cnt" id="lbN"></span>
+      <button class="ibtn press" id="lbNext" aria-label="Berikutnya" data-icon="fwd"></button>
+    </div>
+    <button class="btn sec press" id="lbClose" style="width:100%">Tutup</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="puzzles.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
